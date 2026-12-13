@@ -1,0 +1,86 @@
+{
+ "CBCT": {
+  "A": {
+   "n": 8,
+   "model": [
+    "ELEKTA Elekta XVI"
+   ],
+   "kvp": [
+    100.0
+   ],
+   "slice_thickness_mm": [
+    1.0,
+    2.0,
+    3.0
+   ]
+  },
+  "B": {
+   "n": 8,
+   "model": [
+    "IBA Proteus 235 - P+"
+   ],
+   "kvp": [
+    80.0
+   ],
+   "slice_thickness_mm": [
+    2.5
+   ]
+  },
+  "C": {
+   "n": 8,
+   "model": [
+    "not recorded"
+   ],
+   "kvp": [
+    120.0
+   ],
+   "slice_thickness_mm": [
+    1.0,
+    2.0,
+    3.0
+   ]
+  }
+ },
+ "CT": {
+  "A": {
+   "n": 8,
+   "model": [
+    "Philips Brilliance Big Bore",
+    "SIEMENS Biograph40"
+   ],
+   "kvp": [
+    120.0
+   ],
+   "slice_thickness_mm": [
+    1.0,
+    2.0,
+    3.0
+   ]
+  },
+  "B": {
+   "n": 8,
+   "model": [
+    "SIEMENS SOMATOM Definition AS"
+   ],
+   "kvp": [
+    120.0
+   ],
+   "slice_thickness_mm": [
+    1.0,
+    2.0
+   ]
+  },
+  "C": {
+   "n": 8,
+   "model": [
+    "not recorded"
+   ],
+   "kvp": [
+    120.0
+   ],
+   "slice_thickness_mm": [
+    1.0
+   ]
+  }
+ }
+}

@@ -1,0 +1,97 @@
+\begin{thebibliography}{10}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Altalib et~al.(2026{\natexlab{a}})Altalib, Li, and
+  Perelli]{altalib2026review}
+Alzahra Altalib, Chunhui Li, and Alessandro Perelli.
+\newblock Conditional diffusion models for {CT} image synthesis from {CBCT}: A
+  systematic review.
+\newblock \emph{Tomography}, 12\penalty0 (5):\penalty0 64, 2026{\natexlab{a}}.
+\newblock \doi{10.3390/tomography12050064}.
+
+\bibitem[Thummerer et~al.(2023)Thummerer, van~der Bijl, Galapon, Verhoeff,
+  Langendijk, Both, van~den Berg, and Maspero]{thummerer2023}
+Adrian Thummerer, Erik van~der Bijl, Arthur Galapon, Joost J.~C. Verhoeff,
+  Johannes~A. Langendijk, Stefan Both, Cornelis N. A.~T. van~den Berg, and
+  Matteo Maspero.
+\newblock {SynthRAD2023} grand challenge dataset: Generating synthetic {CT} for
+  radiotherapy.
+\newblock \emph{Medical Physics}, 50\penalty0 (7):\penalty0 4664--4674, 2023.
+\newblock \doi{10.1002/mp.16529}.
+
+\bibitem[Spadea et~al.(2021)Spadea, Maspero, Zaffino, and Seco]{spadea2021}
+Maria~Francesca Spadea, Matteo Maspero, Paolo Zaffino, and Joao Seco.
+\newblock Deep learning based synthetic-{CT} generation in radiotherapy and
+  {PET}: A review.
+\newblock \emph{Medical Physics}, 48\penalty0 (11):\penalty0 6537--6566, 2021.
+\newblock \doi{10.1002/mp.15150}.
+
+\bibitem[Rusanov et~al.(2022)Rusanov, Hassan, Reynolds, Sabet, Kendrick,
+  Rowshanfarzad, and Ebert]{rusanov2022}
+Branimir Rusanov, Ghulam~Mubashar Hassan, Mark Reynolds, Mahsheed Sabet, Jake
+  Kendrick, Pejman Rowshanfarzad, and Martin Ebert.
+\newblock Deep learning methods for enhancing cone-beam {CT} image quality
+  toward adaptive radiation therapy: A systematic review.
+\newblock \emph{Medical Physics}, 49\penalty0 (9):\penalty0 6019--6054, 2022.
+\newblock \doi{10.1002/mp.15840}.
+
+\bibitem[Huijben et~al.(2024)Huijben, Terpstra, Galapon, others, and
+  Maspero]{huijben2024}
+Evi M.~C. Huijben, Maarten~L. Terpstra, Arthur Galapon, others, and Matteo
+  Maspero.
+\newblock Generating synthetic computed tomography for radiotherapy:
+  {SynthRAD2023} challenge report.
+\newblock \emph{Medical Image Analysis}, 97:\penalty0 103276, 2024.
+\newblock \doi{10.1016/j.media.2024.103276}.
+
+\bibitem[Pauwels et~al.(2013)Pauwels, Nackaerts, Bellaiche, Stamatakis,
+  Tsiklakis, Walker, Bosmans, Bogaerts, Jacobs, Horner, and {SEDENTEXCT Project
+  Consortium}]{pauwels2013}
+R.~Pauwels, O.~Nackaerts, N.~Bellaiche, H.~Stamatakis, K.~Tsiklakis, A.~Walker,
+  H.~Bosmans, R.~Bogaerts, R.~Jacobs, K.~Horner, and {SEDENTEXCT Project
+  Consortium}.
+\newblock Variability of dental cone beam {CT} grey values for density
+  estimations.
+\newblock \emph{British Journal of Radiology}, 86\penalty0 (1021):\penalty0
+  20120135, 2013.
+\newblock \doi{10.1259/bjr.20120135}.
+
+\bibitem[Pauwels et~al.(2015)Pauwels, Jacobs, Singer, and
+  Mupparapu]{pauwels2015}
+R.~Pauwels, R.~Jacobs, S.~R. Singer, and M.~Mupparapu.
+\newblock {CBCT}-based bone quality assessment: are {H}ounsfield units
+  applicable?
+\newblock \emph{Dentomaxillofacial Radiology}, 44\penalty0 (1):\penalty0
+  20140238, 2015.
+\newblock \doi{10.1259/dmfr.20140238}.
+
+\bibitem[Altalib et~al.(2026{\natexlab{b}})Altalib, Li, and
+  Perelli]{altalib2026eqdiff}
+Alzahra Altalib, Chunhui Li, and Alessandro Perelli.
+\newblock Equivariant conditional diffusion model for head and neck {CT} image
+  synthesis from {CBCT}.
+\newblock \emph{Medical Physics}, 53\penalty0 (8):\penalty0 e70617,
+  2026{\natexlab{b}}.
+\newblock \doi{10.1002/mp.70617}.
+
+\bibitem[Wang et~al.(2004)Wang, Bovik, Sheikh, and Simoncelli]{wang2004}
+Zhou Wang, Alan~Conrad Bovik, Hamid~Rahim Sheikh, and Eero~P. Simoncelli.
+\newblock Image quality assessment: from error visibility to structural
+  similarity.
+\newblock \emph{IEEE Transactions on Image Processing}, 13\penalty0
+  (4):\penalty0 600--612, 2004.
+\newblock \doi{10.1109/tip.2003.819861}.
+
+\bibitem[Schneider et~al.(1996)Schneider, Pedroni, and Lomax]{schneider1996}
+U.~Schneider, E.~Pedroni, and A.~Lomax.
+\newblock The calibration of {CT} {H}ounsfield units for radiotherapy treatment
+  planning.
+\newblock \emph{Physics in Medicine and Biology}, 41\penalty0 (1):\penalty0
+  111--124, 1996.
+\newblock \doi{10.1088/0031-9155/41/1/009}.
+
+\end{thebibliography}

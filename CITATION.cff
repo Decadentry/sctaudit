@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "sctaudit: Standardised evaluation of CBCT-to-CT synthetic CT with a dose-relevant proxy"
+abstract: "Python library and CLI that evaluates a synthetic CT against a reference CT with every metric convention stated (region, HU window, PSNR peak, SSIM scaling), adds HU-band errors and a radiological path length proxy for dose relevance, generates controlled error fields, and checks ensemble uncertainty against error; with CPU reference baselines and experiments on SynthRAD2023 brain CBCT. Follows the reporting gaps described by Altalib, Li and Perelli (Tomography 2026). Research and education use only."
+type: software
+authors:
+  - family-names: "Boustani Hezarani"
+    given-names: "Hossein"
+    orcid: "https://orcid.org/0009-0007-8481-0498"
+    affiliation: "Decadentry"
+version: "1.0.0"
+date-released: "2026-12-13"
+license: MIT
+repository-code: "https://github.com/Decadentry/sctaudit"
+keywords:
+  - synthetic CT
+  - cone-beam CT
+  - CBCT
+  - image quality metrics
+  - radiotherapy
+  - reproducibility
+references:
+  - type: article
+    title: "Conditional Diffusion Models for CT Image Synthesis from CBCT: A Systematic Review"
+    authors:
+      - family-names: "Altalib"
+        given-names: "Alzahra"
+      - family-names: "Li"
+        given-names: "Chunhui"
+      - family-names: "Perelli"
+        given-names: "Alessandro"
+    journal: "Tomography"
+    year: 2026
+    volume: 12
+    issue: 5
+    start: 64
+    doi: "10.3390/tomography12050064"
+  - type: article
+    title: "SynthRAD2023 Grand Challenge dataset: Generating synthetic CT for radiotherapy"
+    authors:
+      - family-names: "Thummerer"
+        given-names: "Adrian"
+      - name: "et al."
+    journal: "Medical Physics"
+    year: 2023
+    volume: 50
+    issue: 7
+    start: 4664
+    end: 4674
+    doi: "10.1002/mp.16529"

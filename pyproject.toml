@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sctaudit"
+version = "1.0.0"
+description = "Standardised evaluation of CBCT-to-CT synthetic CT with a dose-relevant proxy (research use only)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Hossein Boustani Hezarani"}]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "scipy>=1.10", "scikit-image>=0.20", "scikit-learn>=1.2", "nibabel>=5.0"]
+keywords = ["synthetic CT", "CBCT", "evaluation", "radiotherapy", "dental imaging", "reproducibility"]
+classifiers = ["Programming Language :: Python :: 3", "Programming Language :: Python :: 3.10",
+               "Programming Language :: Python :: 3.11", "Programming Language :: Python :: 3.12", "License :: OSI Approved :: MIT License",
+               "Intended Audience :: Science/Research", "Topic :: Scientific/Engineering :: Medical Science Apps."]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+experiments = ["matplotlib>=3.6", "remotezip>=0.12", "pandas>=1.5", "openpyxl>=3.0"]
+
+[project.scripts]
+sctaudit = "sctaudit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Decadentry/sctaudit"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 130
+src = ["src", "."]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"experiments/*" = ["E501"]

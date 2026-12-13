@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\parskip}{3pt}
+\title{\textbf{sctaudit: open software for standardised evaluation of CBCT-to-CT synthetic CT with a dose-relevant proxy}\\[2pt]\large Technical note, version 1.0.0}
+\author{Hossein Boustani Hezarani\\ \small Decadentry \quad ORCID \href{https://orcid.org/0009-0007-8481-0498}{0009-0007-8481-0498}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent A recent systematic review of conditional diffusion models for CBCT-to-CT synthesis found that heterogeneous endpoints prevent comparison across studies and called for standardised reporting, dose-aware validation, uncertainty estimates and attention to scanner variability \citep{altalib2026review}. We describe \texttt{sctaudit}, a tested Python package and command-line tool that computes MAE, mean error, PSNR and SSIM under explicitly named conventions, HU-band errors, and a radiological path length (RPL) proxy for dose relevance, and that generates controlled error fields and checks ensemble uncertainty against error. On 24 SynthRAD2023 brain CBCT/CT pairs from three centres \citep{thummerer2023} and simple CPU baselines, the same predictions gave PSNR from 24.87 to 27.42\,dB and SSIM from 0.754 to 0.824 across nine conventions (mean within-patient spread 36.2\,HU MAE, 4.60\,dB, 0.113 SSIM), similar in MAE to the gap between the two best baselines (39.0\,HU) and five times their PSNR gap (0.94\,dB), although the ranking of the methods shown did not change. Error fields with the same MAE (40\,HU) produced mean RPL errors from 0.50\% (independent noise) to 3.95\% (constant offset), and bone scaling had the SSIM of independent noise with five times its RPL error. Raw CBCT scales differed by centre, and every trained baseline lost accuracy on at least one unseen centre. Research and education use only.
+\end{abstract}
+
+\section{Background}
+Synthetic CT (sCT) from cone-beam CT (CBCT) aims to give CBCT the Hounsfield-unit (HU) accuracy needed for dose calculation in adaptive radiotherapy \citep{spadea2021,rusanov2022}. Altalib, Li and Perelli reviewed eleven studies of conditional diffusion models for this task \citep{altalib2026review}. They report that studies used different anatomies, supervision schemes and endpoints (MAE, PSNR, SSIM, gamma pass rate), that ``the field cannot currently be summarized reliably using a single pooled quantitative estimate'', that the clinical relevance of MAE ``depends on the spatial distribution of residual HU errors rather than their global average'', that no study propagated uncertainty into dose, and that CBCT protocols can shift HU by more than 100\,HU. The SynthRAD2023 challenge similarly found no significant correlation between image-similarity metrics and dose accuracy \citep{huijben2024}. Grey-value instability of CBCT is also well documented in dental imaging \citep{pauwels2013,pauwels2015}. Many of these points can be checked with open code that makes every evaluation choice explicit. We built such a toolkit; it does not implement the reviewed diffusion models (including the authors' own \citep{altalib2026eqdiff}) and is not endorsed by the review's authors.
+
+\section{Methods}
+\textbf{Software.} \texttt{sctaudit} (MIT licence; NumPy, SciPy, scikit-image, scikit-learn, nibabel) has these modules. \emph{metrics}: MAE, mean error (ME), PSNR ($10\log_{10}(\text{peak}^2/\text{MSE})$) and SSIM \citep{wang2004} (scikit-image, 7-voxel window, 3D or slice-wise, border excluded) under a \texttt{Convention} that fixes the region (body mask or array), HU clip window, PSNR peak (window width, reference range or a number), SSIM scaling (HU or [0,1]), mode and averaging region; C0 uses the body mask, a $[-1024,3000]$\,HU clip, PSNR peak 4024 and SSIM on HU (data range = clip width) in 3D averaged over the mask, and C1--C8 each change one or more of these choices (Table~\ref{tab:conv}); the SSIM map excludes a border of three voxels (per slice in slice-wise mode); HU-band MAE uses reference bands $<-200$, $-200$ to 200 and $\ge200$\,HU. \emph{dose}: a piecewise-linear HU$\to$relative electron density (RED) curve (an illustrative default or a user CSV, in the spirit of scanner-specific calibration \citep{schneider1996}) and the RPL, the line integral of RED along each in-plane axis inside the mask; rays with a reference RPL of at least 50\,mm are compared, giving the mean absolute error (mm, \%) and the share within 1, 2 and 3\%. RPL is a proxy for how HU errors reach attenuation and range, not a dose calculation. \emph{perturb}: additive error fields scaled to a target in-mask MAE (independent Gaussian noise, Gaussian-smoothed noise with $\sigma$ in mm, constant offset, bone scaling proportional to HU$-200$). \emph{uncertainty}: Spearman correlation of voxel SD with absolute error and MAE after removing the most uncertain voxels versus an oracle. \emph{baselines}: identity, pooled and per-centre least-squares lines, per-patient quantile mapping to the pooled training CT distribution, and histogram gradient boosting (GBM) on six local features (intensity, two smoothed intensities, gradient magnitude, local SD, distance to the outline) with raw or per-patient percentile-normalised intensities, plus bootstrap ensembles. Challenge evaluation code scores submissions under one fixed protocol; \texttt{sctaudit} instead makes the protocol a parameter so that its effect can be measured, and adds the RPL proxy, error fields and uncertainty checks. A report card always prints the convention; the CLI offers \texttt{evaluate}, \texttt{conventions} and \texttt{demo}. Thirty-six tests (metric formulas, agreement with scikit-image, RPL of a water slab, error-field scaling, baselines, CLI errors, strict JSON) run on Python 3.10--3.12 in continuous integration.
+
+
+\begin{table}[h]
+\centering\small
+\caption{Built-in metric conventions; blank cells equal C0.}
+\label{tab:conv}
+\begin{tabular}{lllll}
+\toprule
+ & Region & HU clip & PSNR peak & SSIM \\
+\midrule
+C0 & body mask & $[-1024,3000]$ & window (4024) & HU, 3D, mean over mask \\
+C1 & whole array & & & \\
+C2 & & $[-1000,2000]$ & & \\
+C3 & & & reference range & \\
+C4 & & none & reference range & \\
+C5 & & & & [0,1]-scaled \\
+C6 & & & & slice-wise (2D) \\
+C7 & & & & mean over whole array \\
+C8 & whole array & $[-1000,2000]$ & & [0,1], 2D, whole array \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Data and experiments.} SynthRAD2023 Task 2 brain training data (CC BY-NC 4.0) \citep{thummerer2023}: the first eight patients of each of three Dutch centres (CBCT: Elekta XVI at 100\,kVp, IBA Proteus+ at 80\,kVp, and 120\,kVp at the third centre, whose scanner model is not recorded in the dataset spreadsheet), rigidly registered CBCT, CT and body mask, fetched by script and not redistributed. Volumes were cropped to the mask and averaged to 2\,mm voxels. Pre-specified experiments (\texttt{docs/SPEC.md}; amendments listed there): E1 the same predictions under C0--C8; E2 baselines in pooled 3-fold cross-validation stratified by centre and leave-one-centre-out (LOCO); E3 HU-band and RPL errors; E4 error fields of MAE 40\,HU on the reference CTs; E5 a +100 offset and $\times1.1$ gain on the CBCTs of six test patients; E6 a three-member bootstrap GBM ensemble. Confidence intervals are percentile bootstrap intervals over patients. The full run takes about 20 minutes on two CPU cores.
+
+\section{Results}
+\textbf{Centres and baselines (E2, E3).} In voxels where the CT read 0--80\,HU, median raw CBCT values were 1212, $-322$ and $-25$ at the three centres (the first centre's CBCT is not stored in HU), so the uncorrected CBCT had a mean MAE of 527.8\,HU and a pooled line 419.0\,HU. Per-centre lines reached 148.9\,HU (RPL error 8.49\%), quantile mapping 188.2\,HU (15.43\%), GBM with raw intensities 113.8\,HU (6.22\%) and normalised GBM 109.9\,HU (95\% CI 87.9--138.9; RPL 6.21\%, SSIM 0.776). Soft-tissue/bone band MAE was 66/246\,HU for normalised GBM and 111/241\,HU for per-centre lines. These baselines are far weaker than the deep-learning results summarised in the review (about 15--50\,HU, other data); they serve only to exercise the evaluation. Across patients, $|$ME$|$ correlated with RPL error at Spearman 0.72--0.97 for all seven methods (the six baselines and the GBM ensemble) and MAE at 0.21--0.94; part of this is mechanical, since RPL integrates HU error. In LOCO, every trained baseline was worse on at least one unseen centre than in pooled cross-validation (normalised GBM on the second centre: 400 vs 82\,HU); quantile mapping was the most consistent across held-out centres (209--224\,HU) but poor.
+
+\textbf{Conventions (E1; Figure~\ref{fig:conv}).} For the same normalised-GBM predictions the mean PSNR ranged from 24.87 to 27.42\,dB and SSIM from 0.754 to 0.824; the mean within-patient spread over C0--C8 was 36.2\,HU (almost all from the mask-versus-array choice), 4.60\,dB and 0.113, against a gap of 39.0\,HU and 0.94\,dB between the two best baselines; normalised GBM stayed ahead of the pooled line under every convention. MAE over the cropped array was 74.9\,HU against 109.9\,HU in the mask, mainly because the GBM writes $-1000$\,HU outside the mask, where the reference is also air; the pooled line moved the other way (419.0 to 449.9\,HU). SSIM on [0,1]-scaled images exceeded SSIM on HU (0.824 vs 0.776).
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.98\linewidth]{../figures/conventions.png}
+\caption{Per-patient MAE, PSNR and SSIM of the same predictions under conventions C0--C8 (pooled cross-validation, 24 patients). \texttt{results/conventions.json}.}
+\label{fig:conv}
+\end{figure}
+
+\textbf{Equal MAE (E4; Figure~\ref{fig:struct}).} This is a demonstration of what integrating along rays implies, not an empirical discovery. At an in-mask MAE of 40\,HU (37.8--40.0 after clipping), the mean RPL error was 0.50\% for independent noise (98\% of rays within 2\%), 1.73\% and 2.60\% for fields smoothed with $\sigma=10$ and 30\,mm, 3.95\% for a constant offset (no ray within 2\%) and 2.71\% for bone scaling. Bone scaling and independent noise had the same SSIM (0.945), while the smooth fields had the lowest SSIM (0.884 and 0.890).
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.78\linewidth]{../figures/structured_errors.png}
+\caption{SSIM and mean absolute RPL error for error fields with the same MAE added to the reference CTs (24 patients; bars: 95\% bootstrap CI; SSIM axis starts at 0.87). \texttt{results/structured\_errors.json}.}
+\label{fig:struct}
+\end{figure}
+
+\textbf{Protocol shift and uncertainty (E5, E6).} A +100 offset raised the per-centre line from 162 to 188\,HU and raw-intensity GBM from 120 to 150\,HU (RPL 5.3 to 8.2\%) in six patients, and a $\times1.1$ gain to 178 and 137\,HU; quantile mapping and normalised GBM are invariant to offset and gain by construction. Ensemble SD correlated with voxel error (mean per-patient Spearman 0.63, 95\% CI 0.60--0.66); removing the 20\% most uncertain voxels lowered MAE from 113.2 to 81.8\,HU, against 51.5\,HU for an oracle.
+
+\section{Limitations}
+The baselines are simple and the results characterise the evaluation, not sCT methods. RPL uses straight parallel rays and an illustrative HU$\to$RED curve, ignoring scatter, beam geometry and stopping-power ratios; it complements but does not replace dose and gamma analysis. Data were 24 brain patients at 2\,mm (block averaging smooths both images), with rigid registration, so misregistration counts as error; the provided masks contain air, and ``field of view'' is the cropped bounding box. The ensemble is not a diffusion sampler. Head-and-neck and dental CBCT were not evaluated because the public SynthRAD2025 head-and-neck data carry a challenge-only licence for part of the data. Patient-level correlations have no confidence intervals and LOCO cells contain eight patients. Not a medical device.
+
+\section{Availability}
+Code, tests, results files and figures: \url{https://github.com/Decadentry/sctaudit} (MIT). Software DOI: \href{https://doi.org/10.5281/zenodo.XXXXXXX}{10.5281/zenodo.XXXXXXX}. Every number in this note comes from \texttt{results/*.json}. The data are fetched by \texttt{scripts/download\_synthrad2023.py} under the dataset's CC BY-NC 4.0 licence. Independent work, not endorsed by the authors of \citep{altalib2026review}. For research and education only.
+
+{\small\bibliographystyle{unsrtnat}\bibliography{refs}}
+\end{document}

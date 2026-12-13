@@ -1,0 +1,16 @@
+{
+  "title": "sctaudit: Standardised evaluation of CBCT-to-CT synthetic CT with a dose-relevant proxy",
+  "upload_type": "software",
+  "description": "<p>Python library and CLI that evaluates a synthetic CT against a reference CT with every metric convention stated (evaluation region, HU window, PSNR peak value, SSIM scaling and averaging), adds HU-band errors and a radiological path length (RPL) proxy for dose relevance, generates controlled HU error fields of equal MAE, and checks ensemble uncertainty against error. CPU reference baselines and pre-specified experiments on SynthRAD2023 Task 2 brain CBCT/CT (data fetched by script, not redistributed). Follows the reporting gaps described by Altalib, Li and Perelli (Tomography 2026; doi:10.3390/tomography12050064). Independent work; not endorsed by the review's authors. Research and education use only; not a medical device.</p>",
+  "creators": [
+    {"name": "Boustani Hezarani, Hossein", "orcid": "0009-0007-8481-0498", "affiliation": "Decadentry"}
+  ],
+  "keywords": ["synthetic CT", "cone-beam CT", "CBCT", "image quality metrics", "radiotherapy", "reproducibility", "evaluation"],
+  "license": "MIT",
+  "related_identifiers": [
+    {"identifier": "10.3390/tomography12050064", "relation": "references", "resource_type": "publication-article", "scheme": "doi"},
+    {"identifier": "10.1002/mp.70617", "relation": "references", "resource_type": "publication-article", "scheme": "doi"},
+    {"identifier": "10.1002/mp.16529", "relation": "references", "resource_type": "publication-article", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.7260705", "relation": "references", "resource_type": "dataset", "scheme": "doi"}
+  ]
+}
