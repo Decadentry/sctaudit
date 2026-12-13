@@ -13,6 +13,8 @@ check and simple CPU baselines.
 
 > Research and education use only. Not a medical device. The RPL proxy is not a dose calculation.
 
+Technical note (4 pages): [doi:10.5281/zenodo.25165319](https://doi.org/10.5281/zenodo.25165319) (also `docs/technical_note.pdf`).
+
 ## Why
 
 Altalib, Li and Perelli reviewed conditional diffusion models for CBCT-to-CT synthesis
