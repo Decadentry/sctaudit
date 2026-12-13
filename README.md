@@ -1,7 +1,7 @@
 # sctaudit
 
 [![tests](https://github.com/Decadentry/sctaudit/actions/workflows/tests.yml/badge.svg)](https://github.com/Decadentry/sctaudit/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25165287.svg)](https://doi.org/10.5281/zenodo.25165287)
 [![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
 
@@ -236,7 +236,7 @@ planning or any individual patient.
 
 ## How to cite
 
-See `CITATION.cff` (software DOI above). Please also cite the review that motivated this work and the dataset:
+Software DOI [10.5281/zenodo.25165287](https://doi.org/10.5281/zenodo.25165287) (v1.0.0; all versions [10.5281/zenodo.25165286](https://doi.org/10.5281/zenodo.25165286)); see `CITATION.cff`. Please also cite the review that motivated this work and the dataset:
 
 - Altalib A, Li C, Perelli A. Conditional Diffusion Models for CT Image Synthesis from CBCT: A Systematic Review.
   Tomography 2026;12(5):64. doi:10.3390/tomography12050064
